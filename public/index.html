@@ -4,21 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f8f5">
-    <title>Studyflow — Make your notes make sense</title>
+    <title>Scholr — Make your notes make sense</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-   <script src="script.js?v=3" defer></script>
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="script.js?v=4" defer></script>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#" aria-label="Studyflow home">
+        <a class="brand" href="#" aria-label="Scholr home">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none"><path d="M7 8.5c0-1.1.9-2 2-2h6.1c2.2 0 4 1.8 4 4v15c0-2.2-1.8-4-4-4H9a2 2 0 0 1-2-2v-11Z" stroke="currentColor" stroke-width="2"/><path d="M25 8.5c0-1.1-.9-2-2-2h-4.1c-2.2 0-4 1.8-4 4v15c0-2.2 1.8-4 4-4H23a2 2 0 0 0 2-2v-11Z" stroke="currentColor" stroke-width="2"/><path d="M10 12h3M10 16h3M19 12h3M19 16h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </span>
-          <span class="brand-name">studyflow<span class="brand-period">.</span></span>
+          <span class="brand-name">scholr<span class="brand-period">.</span></span>
         </a>
 
         <div class="sidebar-label">WORKSPACE</div>
@@ -41,7 +41,7 @@
           </button>
         </div>
         <nav class="topic-nav" id="topic-nav" aria-label="Your topics">
-          <p class="sidebar-empty">Your topics will show up here.</p>
+          <p class="sidebar-empty">Your module topics will show up here.</p>
         </nav>
 
         <div class="sidebar-bottom">
@@ -72,9 +72,9 @@
         <div class="page-content">
           <section class="page-heading">
             <div>
-              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL STUDY SPACE</div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL AI LEARNING ENVIRONMENT</div>
               <h1 id="hero-heading">Make your notes<br class="mobile-break"> make <span class="heading-accent">sense.</span></h1>
-              <p class="page-subtitle">Turn lecture notes and course readings into a focused study guide, then practise with explanations, quizzes, and flashcards.</p>
+              <p class="page-subtitle">Turn lecture notes and course readings into structured lessons, then practise with an AI tutor, smart flashcards, and active recall.</p>
             </div>
             <div class="heading-illustration" aria-hidden="true">
               <span class="illustration-spark spark-one">✳</span>
@@ -104,16 +104,16 @@
                 <label class="sr-only" for="notes-input">Paste your study notes</label>
                 <textarea id="notes-input" placeholder="Paste lecture notes, reading notes, or a study guide...&#10;&#10;Tip: headings and bullet points make key ideas easier to organize." spellcheck="true"></textarea>
                 <div class="editor-footer">
-                  <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 4 5v4.2c0 3.9 2.5 6.7 6 8.3 3.5-1.6 6-4.4 6-8.3V5l-6-2.5Z"/></svg> Use your notes to build a revision guide</span>
+                  <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 4 5v4.2c0 3.9 2.5 6.7 6 8.3 3.5-1.6 6-4.4 6-8.3V5l-6-2.5Z"/></svg> Use your notes to build an interactive course</span>
                   <span id="word-count">0 words</span>
                 </div>
               </div>
               <details class="profile-details">
                 <summary>Personalize your study guide <span>Optional · helps tailor examples and practice</span></summary>
                 <div class="profile-grid">
-                  <label>Institution <input id="profile-institution" type="text" maxlength="120" placeholder="e.g. Northshore College"></label>
-                  <label>Course / module <input id="profile-course" type="text" maxlength="120" placeholder="e.g. Cell Biology 101"></label>
-                  <label>Study level <input id="profile-level" type="text" maxlength="80" placeholder="e.g. First-year undergraduate"></label>
+                  <label>Institution <input id="profile-institution" type="text" maxlength="120" placeholder="e.g. Eduvos"></label>
+                  <label>Course / module <input id="profile-course" type="text" maxlength="120" placeholder="e.g. Data Structures & Algorithms"></label>
+                  <label>Study level <input id="profile-level" type="text" maxlength="80" placeholder="e.g. Second-year undergraduate"></label>
                   <label>Assessment type
                     <select id="profile-assessment">
                       <option value="">Choose if useful</option>
@@ -135,7 +135,7 @@
                   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
                 </button>
                 <button class="text-button" id="sample-button" type="button">Try a sample <span aria-hidden="true">↗</span></button>
-                <span class="input-hint">Saved here · shared with your AI provider when AI is on</span>
+                <span class="input-hint">Saved locally · powered by Scholr AI</span>
               </div>
             </article>
 
@@ -151,8 +151,8 @@
                   <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
                 </div>
                 <h3>A little clarity goes<br> a long way.</h3>
-                <p>Your class materials become clear topics, key ideas, and practice you can return to.</p>
-                <div class="empty-path-tags"><span>Topics</span><i>·</i><span>Key ideas</span><i>·</i><span>Quick quiz</span></div>
+                <p>Submit any academic module or lecture notes. Scholr identifies the discipline, maps prerequisites, and builds full interactive lessons.</p>
+                <div class="empty-path-tags"><span>Dynamic recognition</span><i>·</i><span>Full lessons</span><i>·</i><span>AI Tutor & Cards</span></div>
               </div>
             </article>
           </section>
@@ -165,22 +165,22 @@
             <div class="feature-grid">
               <article class="feature-card">
                 <span class="feature-icon icon-organize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v7H4V5.5ZM14 4h4.5A1.5 1.5 0 0 1 20 5.5V11h-6V4ZM4 15h6v5H5.5A1.5 1.5 0 0 1 4 18.5V15ZM14 14h6v4.5a1.5 1.5 0 0 1-1.5 1.5H14v-6Z"/></svg></span>
-                <div><h3>Organize course material</h3><p>Turn lectures and readings into clear topics and key points for revision.</p></div>
+                <div><h3>Organize course material</h3><p>Turn lectures and readings into clear topics, prerequisite maps, and structured lessons.</p></div>
                 <span class="feature-number">01</span>
               </article>
               <article class="feature-card">
                 <span class="feature-icon icon-teach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.2 9l5.8 2-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2L12 3.5Z"/></svg></span>
-                <div><h3>Understand tricky concepts</h3><p>Ask follow-up questions and get explanations grounded in your own notes.</p></div>
+                <div><h3>Understand tricky concepts</h3><p>Ask follow-up questions and get deep explanations grounded in your own notes.</p></div>
                 <span class="feature-number">02</span>
               </article>
               <article class="feature-card">
                 <span class="feature-icon icon-practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12"/><path d="m3.5 5 1.2 1.2L7 3.8M3.5 12l1.2 1.2L7 10.8M3.5 19l1.2 1.2L7 17.8"/></svg></span>
-                <div><h3>Practise active recall</h3><p>Use quizzes and flashcards to check what you remember before a test.</p></div>
+                <div><h3>Practise active recall</h3><p>Use smart flashcards and quizzes to test what you remember before an exam.</p></div>
                 <span class="feature-number">03</span>
               </article>
             </div>
           </section>
-          <footer class="page-footer"><span>Studyflow <span class="footer-period">·</span> a calmer place to figure things out.</span><span>Made for focused learning, wherever you study.</span></footer>
+          <footer class="page-footer"><span>Scholr <span class="footer-period">·</span> a calmer place to figure things out.</span><span>Made for focused learning, wherever you study.</span></footer>
         </div>
       </main>
     </div>

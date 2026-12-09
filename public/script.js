@@ -76,7 +76,7 @@ function setMode(isAi, message) {
 async function checkApiStatus() {
   try {
     const response = await fetch("/api/health");
-    if (!response.ok) throw new Error("Studyflow server unavailable");
+    if (!response.ok) throw new Error("Scholr server unavailable");
     const data = await response.json();
     setMode(data.aiConfigured, data.aiConfigured ? `AI configured · ${data.model}` : "Local demo mode · AI not configured");
   } catch (_error) {
@@ -241,7 +241,7 @@ function loadModules() {
     }
     return [];
   } catch (error) {
-    console.error("Could not load saved Studyflow modules.", error);
+    console.error("Could not load saved Scholr modules.", error);
     return [];
   }
 }
@@ -252,7 +252,7 @@ function persistModules() {
     elements.savedStatus.innerHTML = '<span class="status-dot"></span> All changes saved';
     return true;
   } catch (error) {
-    console.error("Could not save Studyflow modules.", error);
+    console.error("Could not save Scholr modules.", error);
     elements.savedStatus.textContent = "Could not save changes";
     showToast("Could not save notes on this device. Check browser storage space.");
     return false;
@@ -475,7 +475,7 @@ function renderPath() {
         <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
       </div>
       <h3>A little clarity goes<br> a long way.</h3>
-      <p>Submit any academic module or lecture notes. Studyflow identifies the discipline, maps prerequisites, and builds full interactive lessons.</p>
+      <p>Submit any academic module or lecture notes. Scholr identifies the discipline, maps prerequisites, and builds full interactive lessons.</p>
       <div class="empty-path-tags"><span>Dynamic recognition</span><i>·</i><span>Full lessons</span><i>·</i><span>AI Tutor & Cards</span></div>`;
     return;
   }
@@ -972,10 +972,10 @@ function openChat(topicId) {
       </div>
       <div class="chat-thread" id="chat-thread" aria-live="polite">${history.length ? history.map(item => `
         <div class="chat-message ${item.role === "user" ? "from-user" : "from-tutor"}">
-          <span>${item.role === "user" ? "YOU" : "AI TEACHING ASSISTANT"}</span>
+          <span>${item.role === "user" ? "YOU" : "SCHOLR ASSISTANT"}</span>
           <div>${formatRichText(item.text)}</div>
         </div>`).join("") : '<p class="chat-empty">Click a quick prompt above or type your own question below.</p>'}
-        ${busy ? '<div class="chat-message from-tutor"><span>AI TEACHING ASSISTANT</span><p class="loading-dots">Synthesizing explanation…</p></div>' : ""}</div>
+        ${busy ? '<div class="chat-message from-tutor"><span>SCHOLR ASSISTANT</span><p class="loading-dots">Synthesizing explanation…</p></div>' : ""}</div>
       <form class="chat-form" id="chat-form">
         <label class="sr-only" for="chat-question">Ask a question</label>
         <input id="chat-question" name="question" maxlength="2000" placeholder="Ask for simpler explanations, examples, comparisons, or clarification…" required ${busy ? "disabled" : ""}>
@@ -1080,7 +1080,7 @@ function makeLocalFlashcards(topic) {
 async function openFlashcards(topicId, forceRegenerate = false) {
   const entry = findTopicEntry(topicId);
   if (!entry) return;
-  const { module: mod, topic } = entry;
+  const { topic } = entry;
   elements.dialogContent.onsubmit = null;
 
   if (!Array.isArray(topic.flashcards) || !topic.flashcards.length || forceRegenerate) {
@@ -1255,7 +1255,7 @@ function downloadFile(filename, content, type) {
 }
 
 function safeFilename(value) {
-  return (value || "studyflow").replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-").trim().slice(0, 100) || "studyflow";
+  return (value || "scholr").replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-").trim().slice(0, 100) || "scholr";
 }
 
 function studentProfileFromForm(form) {
@@ -1332,14 +1332,14 @@ function applyStudyPreset(presetId) {
 
 function exportWorkspaceBackup() {
   const backup = {
-    format: "studyflow-workspace",
+    format: "scholr-workspace",
     version: 2,
     exportedAt: new Date().toISOString(),
     modules,
     courseProfile: getCourseProfile(),
     studentProfile
   };
-  downloadFile(`studyflow-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), "application/json");
+  downloadFile(`scholr-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), "application/json");
   showToast("Workspace backup downloaded.");
 }
 
@@ -1347,7 +1347,7 @@ async function importWorkspaceBackup(file) {
   if (!file) return;
   try {
     const parsed = JSON.parse(await file.text());
-    if (parsed.format !== "studyflow-workspace" || !Array.isArray(parsed.modules)) {
+    if (!["scholr-workspace", "studyflow-workspace"].includes(parsed.format) || !Array.isArray(parsed.modules)) {
       throw new Error("Unsupported or invalid workspace backup file.");
     }
     if (!window.confirm("Replace your current browser workspace with this backup?")) return;
