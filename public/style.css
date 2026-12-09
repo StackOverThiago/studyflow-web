@@ -1467,3 +1467,124 @@ select:focus,
     padding: 1.35rem 1.15rem 2.5rem;
   }
 }
+
+/* Topbar alignment fix */
+.topbar-actions {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 780px) {
+  .topbar-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Sculpted Grainy Gradient Forms (Tidewater & Cobalt Crest) */
+.hero-gradient-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.85rem;
+  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
+              var(--grad-form-border) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-copy,
+.heading-illustration {
+  position: relative;
+  z-index: 2;
+}
+
+.gradient-form-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-gf-canvas {
+  opacity: 0.42;
+}
+
+[data-theme="dark"] .hero-gf-canvas {
+  opacity: 0.85;
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+[data-theme="dark"] .grain-overlay {
+  opacity: 0.32;
+}
+
+/* Empty Study Guide & AI Loading Gradient Form Stage */
+.gf-stage-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  padding: 2rem 1.35rem;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #070b12;
+  color: #f8fafc;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  box-shadow: inset 0 0 40px rgba(6, 182, 212, 0.08);
+}
+
+.gf-stage-card > *:not(.gradient-form-canvas):not(.grain-overlay) {
+  position: relative;
+  z-index: 2;
+}
+
+.gf-stage-card h3,
+.gf-stage-card h2 {
+  margin: 0 0 0.45rem;
+  color: #ffffff;
+  font-family: var(--font-display);
+}
+
+.gf-stage-card p {
+  margin: 0 auto;
+  max-width: 360px;
+  color: rgba(241, 245, 249, 0.82);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.gf-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #a5f3fc;
+  margin-bottom: 0.85rem;
+}
+
+.gf-stage-card .empty-path-tags {
+  color: rgba(226, 232, 240, 0.78);
+  margin-top: 1.15rem;
+}

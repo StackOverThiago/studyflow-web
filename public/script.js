@@ -469,14 +469,15 @@ function renderPath() {
     elements.pathStatus.innerHTML = "<span></span> ADD NOTES TO START";
     elements.pathContent.className = "path-content";
     elements.pathContent.innerHTML = `
-      <div class="empty-path-art" aria-hidden="true">
-        <div class="path-orbit orbit-one"></div><div class="path-orbit orbit-two"></div>
-        <div class="path-center"><svg viewBox="0 0 40 40"><path d="M11 8.5h11.5a4 4 0 0 1 4 4V32a4 4 0 0 0-4-4H11a2 2 0 0 1-2-2V10.5a2 2 0 0 1 2-2Z"/><path d="M29 8.5h-2.5a4 4 0 0 0-4 4V32a4 4 0 0 1 4-4H29a2 2 0 0 0 2-2V10.5a2 2 0 0 0-2-2Z"/><path d="M13 14h5M13 19h5M26 14h1"/></svg></div>
-        <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
-      </div>
-      <h3>A little clarity goes<br> a long way.</h3>
-      <p>Submit any academic module or lecture notes. Scholr identifies the discipline, maps prerequisites, and builds full interactive lessons.</p>
-      <div class="empty-path-tags"><span>Dynamic recognition</span><i>·</i><span>Full lessons</span><i>·</i><span>AI Tutor & Cards</span></div>`;
+      <div class="gf-stage-card">
+        <canvas class="gradient-form-canvas" data-gf-preset="card" aria-hidden="true"></canvas>
+        <div class="grain-overlay" aria-hidden="true"></div>
+        <span class="gf-stage-pill">TIDEWATER · READY</span>
+        <h3>A little clarity goes<br>a long way.</h3>
+        <p>Submit any academic module or lecture notes. Scholr identifies the discipline, maps prerequisites, and builds full interactive lessons.</p>
+        <div class="empty-path-tags"><span>Dynamic recognition</span><i>·</i><span>Full lessons</span><i>·</i><span>AI Tutor & Cards</span></div>
+      </div>`;
+    initGradientForms();
     return;
   }
 
@@ -840,10 +841,16 @@ async function openTopic(topicId, forceRegenerate = false) {
 
   if (!topic.lesson || forceRegenerate) {
     elements.dialogContent.innerHTML = dialogFrame("COMPREHENSIVE LESSON GENERATOR", `
-      <h2>Building your lesson on ${escapeHtml(topic.title)}…</h2>
-      <p class="dialog-subtitle loading-dots">Adapting explanations, examples, terminology, and checks for <strong>${escapeHtml(mod.discipline)}</strong>…</p>
+      <div class="gf-stage-card" style="min-height: 240px;">
+        <canvas class="gradient-form-canvas" data-gf-preset="card" aria-hidden="true"></canvas>
+        <div class="grain-overlay" aria-hidden="true"></div>
+        <span class="gf-stage-pill">COBALT CREST · SYNTHESIZING</span>
+        <h2>Building your lesson on ${escapeHtml(topic.title)}…</h2>
+        <p class="loading-dots">Adapting explanations, examples, terminology, and checks for <strong>${escapeHtml(mod.discipline)}</strong>…</p>
+      </div>
     `);
     openDialog();
+    initGradientForms();
 
     if (aiAvailable) {
       try {
@@ -1532,3 +1539,134 @@ if (themeToggleButton) {
     applyTheme(nextTheme);
   });
 }
+
+/* Sculpted Rim-Lit Gradient Forms Engine (Tidewater <-> Cobalt Crest) */
+const GF_PALETTES = [
+  { base: [12, 74, 110], mid: [14, 165, 233], rim: [214, 255, 243] },   // Tidewater
+  { base: [49, 46, 129], mid: [99, 102, 241], rim: [224, 231, 255] },   // Cobalt Crest
+  { base: [6, 78, 59],   mid: [16, 185, 129], rim: [209, 250, 229] }    // Emerald Fold
+];
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function lerpColor(c1, c2, t) {
+  return [
+    Math.round(lerp(c1[0], c2[0], t)),
+    Math.round(lerp(c1[1], c2[1], t)),
+    Math.round(lerp(c1[2], c2[2], t))
+  ];
+}
+
+function mountGradientForm(canvas) {
+  if (canvas.dataset.gfMounted === "true") return;
+  canvas.dataset.gfMounted = "true";
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const isHero = canvas.dataset.gfPreset === "hero";
+  let width = 0;
+  let height = 0;
+
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, Math.floor(rect.width));
+    height = Math.max(1, Math.floor(rect.height));
+    canvas.width = width;
+    canvas.height = height;
+  };
+
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+
+  let rafId = 0;
+  const start = performance.now();
+
+  const render = (now) => {
+    if (!document.body.contains(canvas)) {
+      ro.disconnect();
+      return;
+    }
+
+    const elapsed = (now - start) / 1000;
+    const cycle = elapsed / 6.5;
+    const idx = Math.floor(cycle) % GF_PALETTES.length;
+    const nextIdx = (idx + 1) % GF_PALETTES.length;
+    const rawT = cycle - Math.floor(cycle);
+    const blend = rawT > 0.72 ? (rawT - 0.72) / 0.28 : 0;
+    const smooth = blend * blend * (3 - 2 * blend);
+
+    const pA = GF_PALETTES[idx];
+    const pB = GF_PALETTES[nextIdx];
+    const base = lerpColor(pA.base, pB.base, smooth);
+    const mid = lerpColor(pA.mid, pB.mid, smooth);
+    const rim = lerpColor(pA.rim, pB.rim, smooth);
+
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.clearRect(0, 0, width, height);
+
+    if (!isHero || isDark) {
+      ctx.fillStyle = "#060911";
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    // Sculpted wave silhouette with pale luminous rim
+    const drift1 = Math.sin(elapsed * 0.75) * height * 0.14;
+    const drift2 = Math.cos(elapsed * 0.55) * height * 0.16;
+    const crestX = width * (isHero ? 0.72 : 0.52) + Math.sin(elapsed * 0.45) * width * 0.12;
+    const crestY = height * (isHero ? 0.35 : 0.38) + drift1;
+
+    // Outer ambient color wash
+    const wash = ctx.createRadialGradient(crestX, crestY, width * 0.04, crestX, crestY, width * 0.75);
+    wash.addColorStop(0, `rgba(${rim[0]}, ${rim[1]}, ${rim[2]}, 0.92)`);
+    wash.addColorStop(0.24, `rgba(${mid[0]}, ${mid[1]}, ${mid[2]}, 0.78)`);
+    wash.addColorStop(0.58, `rgba(${base[0]}, ${base[1]}, ${base[2]}, 0.52)`);
+    wash.addColorStop(1, "rgba(6, 9, 17, 0)");
+
+    ctx.save();
+    ctx.filter = "blur(26px)";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(width, 0);
+    ctx.lineTo(width, height * 0.65 + drift2);
+    ctx.bezierCurveTo(
+      width * 0.68, height * 0.25 + drift1,
+      width * 0.32, height * 0.85 - drift1,
+      0, height * 0.52 + drift2
+    );
+    ctx.closePath();
+    ctx.fillStyle = wash;
+    ctx.fill();
+    ctx.restore();
+
+    // Dark sculpted foreground fold to create the signature rim-lit ridge
+    ctx.save();
+    ctx.filter = "blur(18px)";
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    ctx.lineTo(0, height * 0.62 + drift2);
+    ctx.bezierCurveTo(
+      width * 0.34, height * 0.92 - drift1,
+      width * 0.66, height * 0.34 + drift1,
+      width, height * 0.72 + drift2
+    );
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = isHero && !isDark ? "rgba(246, 248, 252, 0.94)" : "rgba(6, 9, 17, 0.96)";
+    ctx.fill();
+    ctx.restore();
+
+    rafId = window.requestAnimationFrame(render);
+  };
+
+  rafId = window.requestAnimationFrame(render);
+}
+
+function initGradientForms() {
+  document.querySelectorAll(".gradient-form-canvas").forEach(mountGradientForm);
+}
+
+initGradientForms();
