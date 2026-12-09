@@ -1588,3 +1588,100 @@ select:focus,
   color: rgba(226, 232, 240, 0.78);
   margin-top: 1.15rem;
 }
+
+/* Bring back the soft, tactile pastel badges for the logo & avatars */
+.brand-mark {
+  background: #edf4ee;
+  color: #4f7f5a;
+  border: 1px solid rgba(91, 139, 101, 0.25);
+  box-shadow: 0 2px 8px rgba(91, 139, 101, 0.12);
+}
+
+[data-theme="dark"] .brand-mark {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  box-shadow: none;
+}
+
+.avatar,
+.topbar-avatar {
+  background: #f2eff8;
+  color: #6f5a96;
+  border: 1px solid rgba(136, 115, 172, 0.28);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .avatar,
+[data-theme="dark"] .topbar-avatar {
+  background: rgba(167, 139, 250, 0.16);
+  color: #ddd6fe;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+/* Restore the cute floating paper & sparkles illustration in the hero */
+.heading-illustration {
+  position: relative;
+  width: 112px;
+  height: 96px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.illustration-paper {
+  position: absolute;
+  width: 54px;
+  height: 68px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+}
+
+.paper-back {
+  background: #fbf1e9;
+  transform: rotate(10deg) translate(10px, 2px);
+}
+
+[data-theme="dark"] .paper-back {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.paper-front {
+  background: var(--bg-elevated);
+  transform: rotate(-6deg) translate(-6px, -2px);
+  padding: 14px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+}
+
+.paper-front i {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: #cbd5e1;
+}
+
+.paper-front i:nth-child(1) { width: 100%; background: #79a984; }
+.paper-front i:nth-child(2) { width: 78%; background: #a18bc7; }
+.paper-front i:nth-child(3) { width: 60%; background: #d19a72; }
+
+.illustration-spark {
+  position: absolute;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.spark-one {
+  top: 6px;
+  left: 8px;
+  color: #d19a72;
+}
+
+.spark-two {
+  bottom: 10px;
+  right: 4px;
+  color: #6ee7b7;
+}
