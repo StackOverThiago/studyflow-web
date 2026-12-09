@@ -1509,3 +1509,26 @@ checkApiStatus();
 renderTopics();
 renderStudentProfile();
 updateWordCount();
+
+const THEME_KEY = "scholr.theme.v1";
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  const icon = document.querySelector("#theme-icon");
+  const label = document.querySelector("#theme-label");
+  if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+  if (label) label.textContent = isDark ? "Light mode" : "Dark mode";
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+applyTheme(savedTheme);
+
+const themeToggleButton = document.querySelector("#theme-toggle");
+if (themeToggleButton) {
+  themeToggleButton.addEventListener("click", () => {
+    const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, nextTheme);
+    applyTheme(nextTheme);
+  });
+}
